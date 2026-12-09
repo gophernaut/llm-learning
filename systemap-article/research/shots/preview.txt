@@ -1,0 +1,205 @@
+Systemap
+Incident response swarm: one alert, four agents
+⤓ Save - sign up free
+Templates
+Preview
+Sign in
+TEXT
+＋ Text
+＋ Text box
+SHAPES (DRAG)
+line
+arrow
+▾
+triangle
+▾
+square
+▾
+rectangle
+▾
+circle
+▾
+decision
+▾
+input/output
+▾
+preparation
+▾
+start/end
+▾
+subroutine
+▾
+manual input
+▾
+delay
+▾
+off-page
+▾
+Boundary
+ELEMENTS (DRAG)
+＋ Table
+ICONS
+New icons
+Visual
+Technical
+Basics
+Network
+Cloud & infra
+Compute & containers
+Data & storage
+Messaging & events
+Observability
+Security & identity
+AI & LLM
+App & tools
+People & devices
+CI/CD & dev tools
+Finance & commerce
+IoT & edge
+Database
+NETWORK
+router
+switch
+firewall
+load balancer
+proxy
+dns
+wifi
+cdn
+api gateway
+reverse proxy
+home router
+CLOUD & INFRA
+cloud
+internet
+datacenter
+office
+COMPUTE & CONTAINERS
+server
+container
+function
+worker
+batch job
+DATA & STORAGE
+database
+cache
+object storage
+data warehouse
+disk
+replica
+shards
+document db
+report
+spreadsheet
+MESSAGING & EVENTS
+queue
+stream
+notifications
+mail
+webhook
+push
+OBSERVABILITY
+monitoring
+bar chart
+line chart
+dashboard
+SECURITY & IDENTITY
+lock
+security
+attacker
+sign-in
+encryption
+AI & LLM
+model
+chat
+agent
+vector db
+gpu
+APP & TOOLS
+api
+document
+search
+scheduler
+tools
+settings
+service
+code
+terminal
+cms
+form
+map
+media
+PEOPLE & DEVICES
+users
+browser
+laptop
+mobile
+desktop
+tablet
+customer
+team
+third party
+guest
+CI/CD & DEV TOOLS
+git repo
+pipeline
+deploy
+FINANCE & COMMERCE
+card
+bank
+cart
+product
+order
+pie chart
+IOT & EDGE
+sensor
+−
+100%
++
+▶
+t = 19.2s / 20.7s
+PAGE
+FORMAT
+None
+Desktop
+Mobile
+▸
+Page style
+CREATE
+✦ Generate
+⌗ Import SQL
+▶ Load demo…
+The tour - four pages of everything
+Packets & states
+Schema & query walk
+Pages & links
+Shadows & borders
+Texts & text boxes
+Shapes
+Beats & timing
+DOCUMENT FILE
+⬆ Import file
+⬇ Backup file
+TIMING
+⧗ Beats
+▸
+SELECTED ELEMENT
+
+Click anything on the canvas to edit it. Drag icons from the palette, double-click text to rewrite it, drag a node's green spikes to connect.
+
+SELECTED BEAT
+
+Connect two nodes (drag a spike) or click a flying packet to edit its beat.
+
+Page 1
+⧉
+＋
+✕
+0.0 / 20.7s
+Export
+20.7s · 1280×584 · watermark
+Free · 720p + watermark
+★ Get Creator
+Export video
+Save PNG
+PowerPoint

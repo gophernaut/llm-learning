@@ -1,0 +1,582 @@
+Systemap
+Incident response swarm: one alert, four agents
+⤓ Save - sign up free
+Templates
+Preview
+Sign in
+TEXT
+＋ Text
+＋ Text box
+SHAPES (DRAG)
+line
+arrow
+▾
+triangle
+▾
+square
+▾
+rectangle
+▾
+circle
+▾
+decision
+▾
+input/output
+▾
+preparation
+▾
+start/end
+▾
+subroutine
+▾
+manual input
+▾
+delay
+▾
+off-page
+▾
+Boundary
+ELEMENTS (DRAG)
+＋ Table
+ICONS
+New icons
+Visual
+Technical
+Basics
+Network
+Cloud & infra
+Compute & containers
+Data & storage
+Messaging & events
+Observability
+Security & identity
+AI & LLM
+App & tools
+People & devices
+CI/CD & dev tools
+Finance & commerce
+IoT & edge
+Database
+NETWORK
+router
+switch
+firewall
+load balancer
+proxy
+dns
+wifi
+cdn
+api gateway
+reverse proxy
+home router
+CLOUD & INFRA
+cloud
+internet
+datacenter
+office
+COMPUTE & CONTAINERS
+server
+container
+function
+worker
+batch job
+DATA & STORAGE
+database
+cache
+object storage
+data warehouse
+disk
+replica
+shards
+document db
+report
+spreadsheet
+MESSAGING & EVENTS
+queue
+stream
+notifications
+mail
+webhook
+push
+OBSERVABILITY
+monitoring
+bar chart
+line chart
+dashboard
+SECURITY & IDENTITY
+lock
+security
+attacker
+sign-in
+encryption
+AI & LLM
+model
+chat
+agent
+vector db
+gpu
+APP & TOOLS
+api
+document
+search
+scheduler
+tools
+settings
+service
+code
+terminal
+cms
+form
+map
+media
+PEOPLE & DEVICES
+users
+browser
+laptop
+mobile
+desktop
+tablet
+customer
+team
+third party
+guest
+CI/CD & DEV TOOLS
+git repo
+pipeline
+deploy
+FINANCE & COMMERCE
+card
+bank
+cart
+product
+order
+pie chart
+IOT & EDGE
+sensor
+−
+100%
++
+▶
+t = 19.4s / 19.4s
+PAGE
+FORMAT
+None
+Desktop
+Mobile
+▸
+Page style
+CREATE
+✦ Generate
+⌗ Import SQL
+▶ Load demo…
+The tour - four pages of everything
+Packets & states
+Schema & query walk
+Pages & links
+Shadows & borders
+Texts & text boxes
+Shapes
+Beats & timing
+DOCUMENT FILE
+⬆ Import file
+⬇ Backup file
+TIMING
+⧗ Beats
+▸
+SELECTED ELEMENT
+LABEL
+STYLE
+Visual
+Technical
+ICON
+router
+switch
+firewall
+load balancer
+proxy
+dns
+wifi
+cdn
+api gateway
+reverse proxy
+home router
+vpn · Creator
+l3 switch · Creator
+access point · Creator
+wlan controller · Creator
+modem · Creator
+fiber terminal · Creator
+patch panel · Creator
+rack · Creator
+ups · Creator
+pdu · Creator
+nat gateway · Creator
+dhcp · Creator
+ip address · Creator
+vlan · Creator
+subnet · Creator
+waf · Creator
+ids / ips · Creator
+ddos shield · Creator
+sd-wan · Creator
+cell tower · Creator
+satellite · Creator
+wireless bridge · Creator
+poe · Creator
+fiber link · Creator
+sidecar · Creator
+anycast ip · Creator
+bgp · Creator
+mpls · Creator
+network tap · Creator
+l4 load balancer · Creator
+l7 load balancer · Creator
+global lb · Creator
+ntp server · Creator
+radius / aaa · Creator
+wan optimizer · Creator
+hub · Creator
+mesh wifi · Creator
+vpn concentrator · Creator
+dmz · Creator
+network card · Creator
+ethernet cable · Creator
+bridge · Creator
+overlay / vxlan · Creator
+qos · Creator
+cloud
+internet
+datacenter
+office
+home office · Creator
+region · Creator
+zone · Creator
+vpc · Creator
+cloud account · Creator
+internet gw · Creator
+transit hub · Creator
+peering · Creator
+direct link · Creator
+private link · Creator
+edge location · Creator
+dr site · Creator
+edge cache · Creator
+edge function · Creator
+multi-cloud · Creator
+hybrid cloud · Creator
+landing zone · Creator
+cost / finops · Creator
+migration · Creator
+server
+container
+function
+worker
+batch job
+virtual machine · Creator
+pod · Creator
+deployment · Creator
+cluster · Creator
+serverless · Creator
+ingress · Creator
+service mesh · Creator
+image · Creator
+node · Creator
+namespace · Creator
+k8s service · Creator
+autoscaling · Creator
+registry · Creator
+job · Creator
+cron job · Creator
+config map · Creator
+stateful set · Creator
+control plane · Creator
+cpu · Creator
+bare metal · Creator
+hypervisor · Creator
+mainframe · Creator
+app platform · Creator
+database
+cache
+object storage
+data warehouse
+disk
+replica
+shards
+document db
+report
+spreadsheet
+key-value · Creator
+graph db · Creator
+time series · Creator
+data lake · Creator
+file share · Creator
+backup · Creator
+snapshot · Creator
+cold storage · Creator
+etl · Creator
+cdc · Creator
+replication · Creator
+nas · Creator
+san · Creator
+search index · Creator
+lakehouse · Creator
+notebook · Creator
+data catalog · Creator
+olap cube · Creator
+column store · Creator
+ingestion · Creator
+query engine · Creator
+db proxy · Creator
+tape backup · Creator
+data masking · Creator
+queue
+stream
+notifications
+mail
+webhook
+push
+pub/sub · Creator
+event bus · Creator
+dead letters · Creator
+partitions · Creator
+workflow · Creator
+sms · Creator
+websocket · Creator
+rpc / grpc · Creator
+outbox · Creator
+event store · Creator
+retry · Creator
+graphql · Creator
+server events · Creator
+mail server · Creator
+broker · Creator
+fan-out · Creator
+delay queue · Creator
+priority queue · Creator
+stream processor · Creator
+monitoring
+bar chart
+line chart
+dashboard
+logs · Creator
+metrics · Creator
+trace · Creator
+alert · Creator
+health check · Creator
+audit log · Creator
+profiler · Creator
+status page · Creator
+on-call · Creator
+slo · Creator
+errors · Creator
+chaos test · Creator
+runbook · Creator
+incident · Creator
+lock
+security
+attacker
+sign-in
+encryption
+api key · Creator
+certificate · Creator
+identity · Creator
+token · Creator
+mfa · Creator
+policy · Creator
+role · Creator
+biometrics · Creator
+rate limiter · Creator
+vuln scan · Creator
+siem · Creator
+bastion · Creator
+sso · Creator
+compliance · Creator
+privacy · Creator
+service account · Creator
+saml · Creator
+oidc · Creator
+hsm · Creator
+kms · Creator
+secrets vault · Creator
+zero-trust gw · Creator
+passkey · Creator
+captcha · Creator
+malware · Creator
+honeypot · Creator
+sandbox · Creator
+dlp · Creator
+session · Creator
+model
+chat
+agent
+vector db
+gpu
+embeddings · Creator
+rag · Creator
+tool call · Creator
+ai gateway · Creator
+training · Creator
+inference · Creator
+neural net · Creator
+dataset · Creator
+guardrails · Creator
+evals · Creator
+speech · Creator
+vision · Creator
+prompt · Creator
+fine-tuning · Creator
+agent + tools · Creator
+agent memory · Creator
+reranker · Creator
+mcp server · Creator
+multi-agent · Creator
+feature store · Creator
+chunking · Creator
+ocr · Creator
+text to speech · Creator
+image gen · Creator
+classifier · Creator
+human in loop · Creator
+model registry · Creator
+tokenizer · Creator
+api
+document
+search
+scheduler
+tools
+settings
+service
+code
+terminal
+cms
+form
+map
+media
+plugin · Creator
+library · Creator
+package · Creator
+calendar · Creator
+docs · Creator
+link · Creator
+ticket · Creator
+feature flag · Creator
+location · Creator
+component · Creator
+external system · Creator
+circuit breaker · Creator
+backoff · Creator
+bulkhead · Creator
+crm · Creator
+erp · Creator
+video · Creator
+audio · Creator
+browser extension · Creator
+users
+browser
+laptop
+mobile
+desktop
+tablet
+customer
+team
+third party
+guest
+ip phone · Creator
+printer · Creator
+ip camera · Creator
+watch · Creator
+smart tv · Creator
+pos terminal · Creator
+desktop app · Creator
+developer · Creator
+admin · Creator
+support · Creator
+partner · Creator
+organization · Creator
+approval · Creator
+vr headset · Creator
+vehicle · Creator
+kiosk · Creator
+game console · Creator
+smart speaker · Creator
+drone · Creator
+git repo
+pipeline
+deploy
+branch · Creator
+pull request · Creator
+build · Creator
+tests · Creator
+artifact store · Creator
+infra as code · Creator
+environments · Creator
+rollback · Creator
+blue-green · Creator
+bug · Creator
+release · Creator
+canary · Creator
+card
+bank
+cart
+product
+order
+pie chart
+wallet · Creator
+coins · Creator
+invoice · Creator
+vault · Creator
+exchange · Creator
+calculator · Creator
+percent · Creator
+receipt · Creator
+subscription · Creator
+ledger · Creator
+payment gateway · Creator
+fraud check · Creator
+inventory · Creator
+shipping · Creator
+refund · Creator
+store · Creator
+coupon · Creator
+tax · Creator
+blockchain · Creator
+marketplace · Creator
+sensor
+iot gateway · Creator
+plc · Creator
+factory · Creator
+robot arm · Creator
+smart meter · Creator
+temperature · Creator
+digital twin · Creator
+gps tracker · Creator
+BADGE
+SIZE - 62PX
+COLOUR
+SHADOW
+◨ Off
+⧉
+OVER TIME - FROM THE START
+
+Scrub the timeline to a moment, then say what happens to this icon from there.
+
+✕ Broken
+✦ Glow
+◌ Dimmed
+VISIBLE
+Show from the start
+From 0.0s
+
+Visible the whole time
+
+COLOUR FROM THE START
+LINK TO PAGE
+None
+Delete node
+SELECTED BEAT
+
+Connect two nodes (drag a spike) or click a flying packet to edit its beat.
+
+Page 1
+⧉
+＋

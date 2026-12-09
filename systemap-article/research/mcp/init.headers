@@ -1,0 +1,27 @@
+HTTP/2 200 
+date: Wed, 09 Dec 2026 11:04:33 GMT
+content-type: application/json
+cache-control: no-store
+content-security-policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://clerk.systemap.app https://*.clerk.accounts.dev https://clerk.com; script-src 'self' 'unsafe-inline' https://clerk.systemap.app https://*.clerk.accounts.dev https://clerk.com https://challenges.cloudflare.com https://*.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: blob: https://img.clerk.com; font-src 'self' data:; media-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' https://clerk.systemap.app https://*.clerk.accounts.dev https://clerk.com https://api.anthropic.com https://api.openai.com https://*.paddle.com; frame-src 'self' https://clerk.systemap.app https://*.clerk.accounts.dev https://clerk.com https://challenges.cloudflare.com https://*.paddle.com; upgrade-insecure-requests
+cross-origin-opener-policy: same-origin-allow-popups
+mcp-session-id: 9S16xE_UL3kmThxSrcJhAQ
+permissions-policy: camera=(), microphone=(), geolocation=(), usb=(), serial=()
+referrer-policy: strict-origin-when-cross-origin
+server: cloudflare
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+x-clerk-auth-reason: session-token-and-uat-missing
+x-clerk-auth-status: signed-out
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-middleware-rewrite: /api/mcp
+x-railway-request-id: ESIKhd9MQe-NrVZN8Hk9cQ
+x-request-id: 01M9D7KYRMD9PM5CM3FKV40Z18
+x-railway-edge: waw1
+x-hikari-trace: waw1.qkma
+cf-cache-status: DYNAMIC
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=v45YQuo1y1hMwrHJf5C6ABYqNGb%2FeL2lziLFuGspKjmjpYWOo%2B3U6SyMp8hmCmKgPburiMXenp%2BeZcdDW527lPTB6NVHWUsmSaKQJJ4oRX8IuUhhSpnFqN7umgoD7uiJsUL3MQ3KRfgvxIc%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-ray: a6738797af6beeb9-WAW
+alt-svc: h3=":443"; ma=86400
+
