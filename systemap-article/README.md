@@ -8,7 +8,7 @@ with a canonical link back.
 
 | Path | What |
 |---|---|
-| `post-hugo.md` | Blog post (about 1,870 words), Hugo front matter, `draft: true`, dated 2026-12-10 |
+| `post-hugo.md` | Blog post (about 1,930 words), Hugo front matter, `draft: true`, dated 2026-12-10 |
 | `post-medium.md` | Medium version (about 860 words), image paths relative to `img/` |
 | `img/` | Images for both posts (see the mapping below) |
 | `swarm-diagram.systemap.json` | Systemap "Backup file" of the final diagram. Open it in the editor with "⬆ Import file" |
@@ -18,9 +18,10 @@ with a canonical link back.
 
 ## Titles
 
-1. **Diagrams That Move: Animating an AI Agent Pipeline with Systemap** (used on the blog)
-2. My Agent Pipeline Diagram Was Correct and Useless. Animating It Fixed That
-3. Watch the Human in the Loop: Animated Architecture for an Agent Pipeline
+1. **Trying Systemap: I Animated My Agent Pipeline Diagram** (used on the blog and Medium)
+2. Diagrams That Move: Animating an AI Agent Pipeline with Systemap (first draft's title)
+3. My Agent Pipeline Diagram Was Correct and Useless. Animating It Fixed That
+4. Watch the Human in the Loop: Animated Architecture for an Agent Pipeline
 
 ## What was verified hands-on (2026-12-09)
 

@@ -1,31 +1,33 @@
 ---
-title: "Diagrams That Move: Animating an AI Agent Pipeline with Systemap"
+title: "Trying Systemap: I Animated My Agent Pipeline Diagram"
 date: 2026-12-10T10:00:00+01:00
 draft: true
 featured: false
 tags: ["ai-agents", "system-design", "mcp", "diagrams", "golang", "adk"]
-summary: "A static diagram of an agent pipeline shows every box and arrow and still hides the one thing reviewers ask about: what happens in what order, and who is allowed to touch production. I animated mine with Systemap, first through its MCP server and then by hand in the editor."
+summary: "I came across Systemap, a tool for diagrams that play like a short video, and tried it on the four-agent incident-response pipeline from an earlier experiment. Some of it worked better than I expected, and some of it needed a lot of dragging."
 description: "Hands-on with Systemap, a browser tool for animated architecture diagrams: drawing a four-agent incident-response pipeline through its MCP server, fixing the auto-layout in the editor, adding failure and recovery states, and what the free tier really exports."
 ---
 
 ![The incident-response pipeline animated in Systemap: an alert reaches Triage, the agents pass reports along, and the cluster goes from broken to healthy after the Reviewer's rollback](/images/systemap-swarm/swarm-animated.gif)
 
-The diagram in my [incident-response-swarm](https://github.com/gophernaut/llm-learning/tree/main/incident-response-swarm) README is correct, and it doesn't explain anything:
+A few days ago I came across [Systemap](https://systemap.app). Its homepage says "Draw your architecture. Press play.", and the idea is pretty much that: you draw boxes and arrows like in any diagram tool, then put requests on a timeline as little dots that travel along the arrows. You can also mark a component as broken at some point and as fine again later. The whole thing plays like a short video.
+
+My first thought was that this was a toy. My second was that I had a perfect project to test it on.
+
+Some time ago I built [incident-response-swarm](https://github.com/gophernaut/llm-learning/tree/main/incident-response-swarm), a small experiment in Go with Google's Agent Development Kit (ADK). Four agents triage a production incident one after another. The README has this diagram:
 
 ```
 alert  →  Triage  →  Diagnostics  →  Remediation  →  Reviewer  →  on-call
            read-only    read-only       propose         policy + HITL
 ```
 
-The project is a four-agent triage pipeline in Go on Google's Agent Development Kit (ADK). Its whole point is *when* things happen and *who* may do them. Triage and Diagnostics only read. Remediation proposes a fix but can't run it. The Reviewer checks the proposal against a policy written in Go, pages a human, and runs the fix only after that human confirms. The arrows above show none of this. They show four boxes in a row.
+It's correct, but it doesn't explain much. The interesting part of that pipeline isn't the boxes. It's who's allowed to do what, and when. Triage and Diagnostics can only read the cluster. Remediation can suggest a fix but has no tool to run one. The Reviewer checks the suggestion against a policy written in Go, pages a human, and changes anything only after that human says yes. You can write "read-only" under an arrow, but you don't really *see* it.
 
-So I tried [Systemap](https://systemap.app), a browser tool whose pitch is "Draw your architecture. Press play." You draw components and connections like in any diagram editor. Then you put requests on a timeline as moving dots, and you mark components as broken or healthy at given moments. The result plays, and you can export it as a video or as slides.
+So I wanted to know whether an animated diagram would do better. I tried it two ways: first I let Systemap's MCP server draw it from a description, then I fixed the result by hand in the editor.
 
-I drew the pipeline twice: once by describing it to Systemap's MCP server, and once by fixing that draft by hand in the editor. This post covers both, plus what the free tier really gives you.
+## A quick reminder of what the pipeline does
 
-## The pipeline in one paragraph
-
-An alert ("checkout returns 502s") goes to a Triage agent. Triage reads metrics and logs from an in-memory cluster and writes a `triage_report`. Diagnostics reads that report, digs into deploy history, and writes `diagnostics_report`. Remediation reads both, asks `check_policy` whether its idea is allowed, and writes `remediation_plan`. The Reviewer runs `check_policy` again, because it doesn't trust Remediation's word. Then it pages on-call and calls `execute_remediation`, a tool that ADK holds until a human confirms:
+An alert comes in: checkout is returning 502s. Triage looks at metrics and logs in a fake in-memory cluster and writes a `triage_report`. Diagnostics picks that up, digs through deploy history and writes `diagnostics_report`. Remediation reads both, asks `check_policy` whether its idea is even allowed, and writes `remediation_plan`. Then the Reviewer runs `check_policy` again, because it shouldn't take Remediation's word for it, pages on-call and calls `execute_remediation`. ADK doesn't run that tool until a human confirms it:
 
 ```go
 // tools/kit.go
@@ -35,24 +37,19 @@ exec, err := functiontool.New(functiontool.Config{
 }, k.executeRemediation)
 ```
 
-In the demo scenario, `payments-svc` crash-loops with OOM after the `1.14.0` deploy, and the correct fix is a rollback, not a restart. That gives the diagram a story: the cluster starts broken, and four agents and a human bring it back.
+In the demo scenario, `payments-svc` keeps getting OOM-killed after the `1.14.0` deploy, and the right fix is a rollback (a restart doesn't change the image). For a diagram that's a nice little story: the cluster starts broken, four agents and one human pass things along, and at the end it's healthy again.
 
-## Draft 1: ask for it over MCP
+## First attempt: let the MCP server draw it
 
-Systemap runs an MCP server at `https://systemap.app/api/mcp` with no sign-in. In Claude you add it under Customize → Connectors → Add custom connector and leave the OAuth fields empty. ChatGPT needs Developer mode. The server offers three tools: an ER schema, a flowchart, and the one I wanted, `draw_animated_diagram`.
+Systemap has an MCP server at `https://systemap.app/api/mcp`, with no sign-in. In Claude you add it under Customize → Connectors → Add custom connector and leave the OAuth fields empty. ChatGPT wants Developer mode turned on. Then you just ask for a diagram in chat.
 
 <!-- TODO(author): add a screenshot of the Claude chat with the connector card
      (img/claude-connector-card.png), and adjust the next paragraph if Claude picked
      different nodes than the call below. -->
 
-Before trusting a chat UI with it, I called the server directly to read the tool schemas. They are strict and well documented:
+Before going through the chat, I called the server directly to see what it actually accepts. There are three tools: an ER schema, a flowchart, and `draw_animated_diagram`, the one I wanted. The schema is strict. You get 2 to 8 nodes and at most 12 flows, each node picks one of about 80 icons (there's even an `agent` icon), and you can draw up to three frames around groups of nodes. A flow can be marked as `"response": true`, which means the dot goes there and comes back on the same line, so a request and its reply are one flow.
 
-- **2 to 8 nodes, at most 12 flows**, and up to 3 frames ("groups") drawn around nodes.
-- Each node gets one of about 80 named icons, including `agent`, `shield`, `container` and `team`.
-- A flow with `"response": true` is a request and its reply on one line: the packet goes out and comes back.
-- Labels are capped at 24 characters for nodes and 28 for flows.
-
-Eight nodes is exactly what this pipeline needs: the alert, four agents, the policy, the cluster and on-call. Here is the call, trimmed to its interesting parts:
+Eight nodes turned out to be exactly enough: the alert, four agents, the policy, the cluster and on-call. Here's roughly what I sent, with the boring parts cut:
 
 ```json
 {"title": "Incident response swarm: one alert, four agents",
@@ -77,62 +74,54 @@ Eight nodes is exactly what this pipeline needs: the alert, four agents, the pol
   {"label": "Deterministic Go", "nodes": ["policy", "cluster"], "line": "dashed"}]}
 ```
 
-The result is a picture and a private link that works for seven days without an account:
+What came back was a picture plus a private link that works for seven days without an account:
 
 ![The diagram Systemap's MCP server returned: correct nodes and frames, but the agents are in the order Triage, Reviewer, Diagnostics, Remediation, and three line labels overlap at the cluster](/images/systemap-swarm/mcp-preview.png)
 
-The content is right: every node, every frame, ten flows in order. The layout is not. The auto-layout puts the agents in the order **Triage, Reviewer, Diagnostics, Remediation**, which is exactly the wrong story for a sequential pipeline. Three `via` labels sit on top of each other at the cluster. In the card preview, the play button covers the Triage label.
+Honestly, a mixed result. Everything I asked for is there: all the nodes, both frames, and the ten flows in the right order. But the auto-layout put the agents in the order Triage, Reviewer, Diagnostics, Remediation. For a pipeline whose whole point is the order, that's almost funny. Three labels also ended up on top of each other near the cluster, and the play button on the preview card covers "TRIAGE".
 
-I also sent nine nodes to see what an oversized request does. It isn't trimmed. The call fails with `nodes has 9 items. The maximum is 8.`, so a chat assistant has to shrink the diagram itself rather than get a silently cropped one. I like that design. A diagram missing one component, without telling you, is worse than an error.
+Out of curiosity I also sent nine nodes. I expected it to quietly drop one, and it didn't: the call failed with `nodes has 9 items. The maximum is 8.` I actually prefer that. If a component goes missing, I'd rather get an error than discover it during a review.
 
-**What MCP is good for:** a correct first draft in one request, with node names, icons, frames and the order of messages done. That last part is most of the work in an animated diagram.
+So the MCP route gave me a decent first draft in one request. Not something I'd put in front of people yet.
 
-## Draft 2: fix it by hand
+## Second attempt: fixing it by hand
 
-The share page has an "Open in the editor" button, which copies the diagram into the browser editor at `/try`. No account is needed. The editor draws on a canvas: an icon palette on the left, page and timing settings on the right, a timeline at the bottom.
+The share page has an "Open in the editor" button that copies the diagram into the browser editor, still without an account. It's a fairly normal editor: icons on the left, page settings on the right, a timeline at the bottom.
 
 ![The Systemap editor with the MCP draft loaded: palette on the left, canvas in the middle, page settings and a timeline](/images/systemap-swarm/editor-mcp-draft.png)
 
-Three edits turned the draft into something I would show in a review.
+First I dragged the agents into the right order and moved On-call to the end of the row, after the Reviewer that pages it. Connections and their dots follow the nodes, so nothing broke. With fewer crossing lines, the stacked labels mostly came apart. Two of them still touch a bit, and I left it like that.
 
-**1. Reorder the agents.** I dragged Diagnostics, Remediation and Reviewer into pipeline order and moved On-call to the end of the row, after the Reviewer that pages it. The connections and their packets follow the nodes. Once the lines were no longer crossing, the overlapping labels separated, mostly.
+Then came the part I actually liked. You move the playhead to some moment, click a node and say what happens to it from there on: Broken, Glow or Dimmed. I put the playhead at zero and marked CLUSTER as broken. That's `payments-svc` crash-looping before any agent has even looked.
 
-**2. Make the cluster start broken.** This is the editor's best idea. You move the playhead to a moment, select a node, and say what happens to it *from there*: ✕ Broken, ✦ Glow or ◌ Dimmed. With the playhead at 0, I marked CLUSTER as broken, which is `payments-svc` crash-looping before any agent has looked at it.
-
-**3. Heal it when the rollback lands.** At 18.6 s, just after the Reviewer's `rollback payments-svc` packet arrives, I set CLUSTER to glow. My first try was wrong: states stack, so the node glowed *and* kept its red ✕. You have to switch Broken off at the same moment. The timeline then reads `0.0s ✕ broken` and `18.6s ok again · ✦ glow`, which is the story I wanted.
+Then I wanted it to heal at the end, just after the Reviewer's `rollback payments-svc` dot reaches the cluster, at about 18.6 seconds. My first try looked silly: states stack, so the cluster glowed *and* kept its red cross. You have to switch Broken off at the same moment you turn Glow on. After that the node's timeline reads `0.0s ✕ broken` and `18.6s ok again · ✦ glow`, which is what I meant in the first place.
 
 ![The final frame: the agents in pipeline order, and the cluster glowing with no broken marker after the rollback](/images/systemap-swarm/swarm-healed.png)
 
-The animation at the top of this post is the result: about 21 seconds, packets one after another, each labelled with what it carries. You can watch the two read-only agents go to the cluster and come back with nothing changed. Then the Reviewer goes to the policy, then to a human, and only then to the cluster. A still diagram can say "HITL" in a label. The animation makes you wait for the human.
+The GIF at the top of the post is the result, about 21 seconds. Watching it, I noticed something the static diagram never showed me: you see the read-only agents go to the cluster and come back with nothing changed. Then the Reviewer goes to the policy, then to a person, and only after that does anything touch production. In the README, "HITL" is four letters under an arrow. In the animation you actually sit there and wait for the human, and that's the closest I've come to showing what the design is about.
 
-## What the free tier gives you
+## What you get for free
 
-I used only the free tier, without an account. Here is what I checked myself:
+I stayed on the free tier and never made an account. The editor is the full one, and the drawing is kept in your browser's storage. The "Visual" icon set is free. The "Technical" set and about 40 extra network icons (WAF, VPN, BGP and so on) are paid.
 
-| | What I saw |
-|---|---|
-| Editor | Full editor with no sign-up. The drawing lives in the browser's storage. |
-| Icons | The "Visual" set is free. The "Technical" set and about 40 extra network icons (WAF, VPN, BGP and others) are marked Creator. |
-| PNG | **Save PNG** gave a 2161×986 image with no watermark. |
-| Preview | Plays the page as the export will capture it: "20.7s · 1280×584 · watermark". |
-| Video | "Free · 720p + watermark", and the free account needs a sign-up. I didn't export one. |
-| Backup | **Backup file** downloads the document as about 10 KB of JSON (`"dsl": 1`). |
+Save PNG gave me a 2161×986 image without a watermark. Video is another story: the Preview dialog says "Free · 720p + watermark", and exporting it needs a free account. I didn't export one. The GIF in this post comes from the preview, which is why you can see the faint "systemap.app" text across it.
 
-The paid Creator plan, from $9 a month according to the site, adds 1080p video without the watermark, videos up to 3 minutes, PowerPoint export and the templates. The PowerPoint export is the feature I'd pay for: each page becomes a slide, pages with motion are embedded as video, and links between pages become clickable. I haven't tried it, so I'm only repeating the site's description.
+The paid plan, called Creator, starts at $9 a month according to the site. It adds 1080p without the watermark, videos up to 3 minutes, templates, and PowerPoint export. The PowerPoint part is what tempts me: per the site, every page becomes a slide, animated pages are embedded as video, and links between pages become clickable. I haven't tried it, so take that from their docs, not from me.
 
-The backup file matters more than it looks. The MCP share link expires after seven days, and the free drawing lives in one browser's storage. A JSON file can go into the repository next to the code it describes, which is where my architecture diagrams should live anyway.
+One small thing I liked more than I expected is "Backup file". It downloads the whole diagram as about 10 KB of JSON. The MCP link dies after a week and the free drawing lives in one browser, so I'd rather commit that file next to the code. That's where my diagrams should be anyway, and where they almost never are.
 
-## Where it falls short
+## What bugged me
 
-- **Nothing comes from your code.** Systemap doesn't read a repo, Terraform or a Kubernetes manifest. Every node exists because someone typed it in. For this post that was fine. For a diagram that has to stay in sync with a system, it isn't.
-- **The exports are pictures.** No SVG, Mermaid or draw.io export, so you can't diff a change in review. The JSON backup is the nearest thing to a source file.
-- **The MCP layout needs a human.** The tool picked the right parts and the wrong order. Expect to spend a few minutes in the editor on any draft you plan to show.
-- **Free output has a watermark.** It's fine for a design review and noticeable in a conference talk.
+It doesn't read anything from your code. No repo import, no Terraform, no Kubernetes manifests. Every node is there because someone typed it, so the diagram will drift as the system changes, like every hand-drawn diagram I've ever had.
 
-## When I'd use it
+The exports are pictures and video. There's no SVG, Mermaid or draw.io export, so a change to the diagram can't be reviewed as a diff. The JSON backup is the closest thing to a source file.
 
-Static diagrams describe structure well, and most of my diagrams will stay static. But some systems are about order and permission rather than structure: auth flows, retries, sagas, and especially agent pipelines, where "this agent can read but not write" is the design itself. For those, a diagram where you watch the request travel and the failure heal explains in twenty seconds what the README spends a table on.
+As for the MCP drafts, they get the parts right and the layout wrong, at least in my one test, so plan a few minutes in the editor before showing anyone. And the watermark on the free video is fine for an internal review. In a conference talk I'd notice it.
 
-The workflow I would keep: describe the system to an assistant with the MCP connector, open the draft in the editor, fix the layout, add the failure and the recovery, then commit the backup JSON next to the code.
+## Would I use it again?
 
-The pipeline's code, tests and sample alerts are in [`incident-response-swarm/`](https://github.com/gophernaut/llm-learning/tree/main/incident-response-swarm). `go test ./...` runs without an API key.
+For most diagrams, no. Boxes and arrows are fine when you only want to show what talks to what. But for things where order and permissions are the whole point, like auth flows, retries, and especially agent pipelines like this one, I think I'll come back to it. Twenty seconds of watching a request go through and a failure get fixed explained my project better than the table in its README.
+
+If I do this again, I'll describe the system in chat, fix the draft in the editor, add the failure and the recovery, and commit the JSON next to the code.
+
+The pipeline's code, tests and sample alerts are in [`incident-response-swarm/`](https://github.com/gophernaut/llm-learning/tree/main/incident-response-swarm). `go test ./...` runs without an API key, if you want to poke at it.
