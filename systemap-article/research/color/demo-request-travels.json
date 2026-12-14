@@ -1,0 +1,282 @@
+{
+  "dsl": 1,
+  "meta": {
+    "id": "try_showcase",
+    "title": "How a request travels",
+    "style": "classic",
+    "arcHeads": "explicit",
+    "format": "landscape",
+    "canvasLayout": true,
+    "bg": "#FAF9F5",
+    "grid": {
+      "style": "dots"
+    }
+  },
+  "phases": [
+    {
+      "id": "request",
+      "name": "One request",
+      "accent": "blue",
+      "duration": 10.5,
+      "layout": {
+        "sepY": 830,
+        "statusY": 870,
+        "summaryY": 960,
+        "bandX": [
+          55,
+          1865
+        ]
+      },
+      "nodes": [
+        {
+          "id": "browser",
+          "icon": "browser",
+          "label": "WEB APP",
+          "pos": [
+            330,
+            560
+          ],
+          "size": 110,
+          "appear": 0,
+          "color": "blue",
+          "active": true,
+          "states": []
+        },
+        {
+          "id": "api",
+          "icon": "api",
+          "label": "API",
+          "pos": [
+            900,
+            560
+          ],
+          "size": 110,
+          "appear": 0,
+          "color": "cyan",
+          "active": true,
+          "states": []
+        },
+        {
+          "id": "cache",
+          "icon": "cache",
+          "label": "CACHE",
+          "pos": [
+            1500,
+            400
+          ],
+          "size": 110,
+          "appear": 0,
+          "color": "orange",
+          "active": true,
+          "states": [
+            {
+              "from": 4.3,
+              "glow": true
+            }
+          ]
+        },
+        {
+          "id": "db",
+          "icon": "db",
+          "label": "DATABASE",
+          "pos": [
+            1500,
+            700
+          ],
+          "size": 110,
+          "appear": 0,
+          "color": "purple",
+          "active": true,
+          "states": []
+        }
+      ],
+      "boxes": [],
+      "arcs": [
+        {
+          "id": "browser_api",
+          "from": "browser",
+          "to": "api",
+          "cp": [
+            615,
+            620
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "api_cache",
+          "from": "api",
+          "to": "cache",
+          "cp": [
+            1180,
+            440
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "api_db",
+          "from": "api",
+          "to": "db",
+          "cp": [
+            1180,
+            680
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        }
+      ],
+      "flows": [
+        {
+          "arc": "browser_api",
+          "start": 0.3,
+          "dur": 0.6,
+          "label": "GET /profile",
+          "color": "blue",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "200 OK - 180 ms",
+            "color": "green",
+            "gap": 3.5,
+            "dur": 0.6
+          }
+        },
+        {
+          "arc": "api_cache",
+          "start": 1.1,
+          "dur": 0.5,
+          "label": "look up",
+          "color": "orange",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "miss",
+            "color": "red",
+            "gap": 0.2,
+            "dur": 0.5
+          }
+        },
+        {
+          "arc": "api_db",
+          "start": 2.4,
+          "dur": 0.6,
+          "label": "SELECT",
+          "color": "purple",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "row",
+            "color": "green",
+            "gap": 0.2,
+            "dur": 0.5
+          }
+        },
+        {
+          "arc": "api_cache",
+          "start": 3.8,
+          "dur": 0.5,
+          "label": "keep it",
+          "color": "orange",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0
+        },
+        {
+          "arc": "browser_api",
+          "start": 5.8,
+          "dur": 0.6,
+          "label": "GET /profile",
+          "color": "blue",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "200 OK - 12 ms",
+            "color": "green",
+            "gap": 1.2,
+            "dur": 0.5
+          }
+        },
+        {
+          "arc": "api_cache",
+          "start": 6.6,
+          "dur": 0.5,
+          "label": "look up",
+          "color": "orange",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "hit",
+            "color": "green",
+            "gap": 0.1,
+            "dur": 0.5
+          }
+        }
+      ],
+      "statuses": [
+        {
+          "from": 0,
+          "text": "The web app asks the API",
+          "color": "text",
+          "size": 48
+        },
+        {
+          "from": 1.6,
+          "text": "Not in the cache - ask the database",
+          "color": "text",
+          "size": 48
+        },
+        {
+          "from": 3.8,
+          "text": "Keep the answer in the cache",
+          "color": "text",
+          "size": 48
+        },
+        {
+          "from": 5.8,
+          "text": "Same request - the cache answers",
+          "color": "text",
+          "size": 48
+        }
+      ],
+      "summary": [],
+      "texts": [
+        {
+          "text": "How a request travels",
+          "pos": [
+            80,
+            170
+          ],
+          "size": 60,
+          "color": "text",
+          "from": 0
+        },
+        {
+          "text": "Cache hit: 12 ms instead of 180 ms",
+          "pos": [
+            1060,
+            250
+          ],
+          "size": 38,
+          "color": "text",
+          "from": 8.1,
+          "highlight": {
+            "style": "marker",
+            "from": 8.1,
+            "until": 10.5,
+            "color": "green"
+          }
+        }
+      ],
+      "shapes": []
+    }
+  ]
+}

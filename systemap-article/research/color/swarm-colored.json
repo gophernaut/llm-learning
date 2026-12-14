@@ -1,0 +1,478 @@
+{
+  "dsl": 1,
+  "meta": {
+    "id": "chat_diagram",
+    "title": "Incident response swarm: one alert, four agents",
+    "style": "classic",
+    "arcHeads": "explicit",
+    "format": "free",
+    "canvas": [
+      3840,
+      2160
+    ],
+    "canvasLayout": true,
+    "bg": "#FFFFFF",
+    "grid": {
+      "style": "dots"
+    }
+  },
+  "phases": [
+    {
+      "id": "p1",
+      "accent": "text",
+      "layout": {
+        "sepY": 1000,
+        "statusY": 1040,
+        "summaryY": 1380,
+        "bandX": [
+          55,
+          1025
+        ]
+      },
+      "nodes": [
+        {
+          "id": "bell",
+          "icon": "bell",
+          "label": "ALERT",
+          "pos": [
+            1160,
+            1060
+          ],
+          "size": 62,
+          "appear": 0,
+          "color": "red",
+          "active": true,
+          "states": []
+        },
+        {
+          "id": "agent",
+          "icon": "agent",
+          "label": "TRIAGE",
+          "pos": [
+            1840,
+            1060
+          ],
+          "size": 62,
+          "appear": 0,
+          "color": "blue",
+          "active": true,
+          "states": []
+        },
+        {
+          "id": "agent_2",
+          "icon": "agent",
+          "label": "DIAGNOSTICS",
+          "pos": [
+            2119,
+            1060
+          ],
+          "size": 62,
+          "appear": 0,
+          "color": "blue",
+          "active": true,
+          "states": []
+        },
+        {
+          "id": "agent_3",
+          "icon": "agent",
+          "label": "REMEDIATION",
+          "pos": [
+            2401,
+            1060
+          ],
+          "size": 62,
+          "appear": 0,
+          "color": "cyan",
+          "active": true,
+          "states": []
+        },
+        {
+          "id": "agent_4",
+          "icon": "agent",
+          "label": "REVIEWER",
+          "pos": [
+            2680,
+            1060
+          ],
+          "size": 62,
+          "appear": 0,
+          "color": "purple",
+          "active": true,
+          "states": []
+        },
+        {
+          "id": "shield",
+          "icon": "shield",
+          "label": "POLICY (GO)",
+          "pos": [
+            1690,
+            1410
+          ],
+          "size": 62,
+          "appear": 0,
+          "color": "green",
+          "active": true,
+          "states": []
+        },
+        {
+          "id": "container",
+          "icon": "container",
+          "label": "CLUSTER",
+          "pos": [
+            2150,
+            1410
+          ],
+          "size": 62,
+          "appear": 0,
+          "color": "orange",
+          "active": true,
+          "states": [
+            {
+              "from": 0,
+              "failed": true
+            },
+            {
+              "from": 18.566666666666666,
+              "failed": false,
+              "glow": true
+            }
+          ]
+        },
+        {
+          "id": "team",
+          "icon": "team",
+          "label": "ON-CALL",
+          "pos": [
+            2954,
+            1060
+          ],
+          "size": 62,
+          "appear": 0,
+          "color": "purple",
+          "active": true,
+          "states": []
+        }
+      ],
+      "boxes": [],
+      "arcs": [
+        {
+          "id": "bell_agent",
+          "from": "bell",
+          "to": "agent",
+          "cp": [
+            1500,
+            1200
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "agent_container",
+          "from": "agent",
+          "to": "container",
+          "cp": [
+            1995,
+            1550
+          ],
+          "color": "text",
+          "label": "read-only tools",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "agent_agent_2",
+          "from": "agent",
+          "to": "agent_2",
+          "cp": [
+            1980,
+            1200
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "agent_2_container",
+          "from": "agent_2",
+          "to": "container",
+          "cp": [
+            2335,
+            1427
+          ],
+          "color": "text",
+          "label": "read-only tools",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "agent_2_agent_3",
+          "from": "agent_2",
+          "to": "agent_3",
+          "cp": [
+            2260,
+            1200
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "agent_3_shield",
+          "from": "agent_3",
+          "to": "shield",
+          "cp": [
+            2106,
+            1536
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "agent_3_agent_4",
+          "from": "agent_3",
+          "to": "agent_4",
+          "cp": [
+            2540,
+            920
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "agent_4_shield",
+          "from": "agent_4",
+          "to": "shield",
+          "cp": [
+            1911,
+            1591
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "agent_4_team",
+          "from": "agent_4",
+          "to": "team",
+          "cp": [
+            2817,
+            920
+          ],
+          "color": "text",
+          "appear": 0,
+          "states": []
+        },
+        {
+          "id": "agent_4_container",
+          "from": "agent_4",
+          "to": "container",
+          "cp": [
+            1926,
+            1525
+          ],
+          "color": "text",
+          "line": "dashed",
+          "label": "execute_remediation (HITL)",
+          "appear": 0,
+          "states": []
+        }
+      ],
+      "flows": [
+        {
+          "arc": "bell_agent",
+          "start": 0.6,
+          "dur": 0.7,
+          "label": "checkout 502s",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "color": "red"
+        },
+        {
+          "arc": "agent_container",
+          "start": 2,
+          "dur": 0.7,
+          "label": "metrics, logs",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "response",
+            "color": "green",
+            "gap": 0.27,
+            "dur": 0.5
+          },
+          "color": "blue"
+        },
+        {
+          "arc": "agent_agent_2",
+          "start": 4.2,
+          "dur": 0.7,
+          "label": "triage_report",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "color": "blue"
+        },
+        {
+          "arc": "agent_2_container",
+          "start": 5.6,
+          "dur": 0.7,
+          "label": "deploy history",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "response",
+            "color": "green",
+            "gap": 0.27,
+            "dur": 0.5
+          },
+          "color": "blue"
+        },
+        {
+          "arc": "agent_2_agent_3",
+          "start": 7.8,
+          "dur": 0.7,
+          "label": "diagnostics_report",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "color": "blue"
+        },
+        {
+          "arc": "agent_3_shield",
+          "start": 9.2,
+          "dur": 0.7,
+          "label": "check_policy",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "response",
+            "color": "green",
+            "gap": 0.27,
+            "dur": 0.5
+          },
+          "color": "cyan"
+        },
+        {
+          "arc": "agent_3_agent_4",
+          "start": 11.4,
+          "dur": 0.7,
+          "label": "plan: rollback payments",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "color": "cyan"
+        },
+        {
+          "arc": "agent_4_shield",
+          "start": 12.8,
+          "dur": 0.7,
+          "label": "re-check policy",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "response",
+            "color": "green",
+            "gap": 0.27,
+            "dur": 0.5
+          },
+          "color": "purple"
+        },
+        {
+          "arc": "agent_4_team",
+          "start": 15,
+          "dur": 0.7,
+          "label": "page + confirm?",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "response": {
+            "label": "response",
+            "color": "green",
+            "gap": 0.27,
+            "dur": 0.5
+          },
+          "color": "purple"
+        },
+        {
+          "arc": "agent_4_container",
+          "start": 17.2,
+          "dur": 0.7,
+          "label": "rollback payments-svc",
+          "reverse": false,
+          "blocked": false,
+          "glow": 0,
+          "color": "purple"
+        }
+      ],
+      "statuses": [],
+      "summary": [],
+      "texts": [
+        {
+          "text": "Incident response swarm: one alert, four agents",
+          "id": "gen_title",
+          "pos": [
+            1015,
+            765
+          ],
+          "size": 66,
+          "color": "text",
+          "from": 0
+        }
+      ],
+      "shapes": [],
+      "boundaries": [
+        {
+          "id": "gen_group",
+          "pos": [
+            1730,
+            900
+          ],
+          "size": [
+            1090,
+            330
+          ],
+          "label": "ADK SequentialAgent",
+          "color": "blue",
+          "locked": true,
+          "members": [
+            "agent",
+            "agent_2",
+            "agent_3",
+            "agent_4"
+          ]
+        },
+        {
+          "id": "gen_group_2",
+          "pos": [
+            1560,
+            1250
+          ],
+          "size": [
+            700,
+            330
+          ],
+          "label": "Deterministic Go",
+          "color": "green",
+          "line": "dashed",
+          "locked": true,
+          "members": [
+            "shield",
+            "container"
+          ]
+        }
+      ],
+      "canvas": [
+        3420,
+        2160
+      ]
+    }
+  ]
+}

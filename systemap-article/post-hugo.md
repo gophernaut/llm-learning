@@ -90,11 +90,13 @@ The share page has an "Open in the editor" button that copies the diagram into t
 
 First I dragged the agents into the right order and moved On-call to the end of the row, after the Reviewer that pages it. Connections and their dots follow the nodes, so nothing broke. With fewer crossing lines, the stacked labels mostly came apart. Two of them still touch a bit, and I left it like that.
 
+The draft from the MCP server is black and white, and the request has no field for colors. In the editor every node, frame and packet has its own color, so I gave them meaning: the alert is red, the two read-only agents are blue, Remediation (which only proposes) is teal, and the Reviewer and on-call, the two that can actually act, are purple. The Go policy is green and the cluster is orange. Packets take the color of whoever sends them, and replies are green. I did this by editing the "Backup file" JSON and importing it back, which turned out to be faster than clicking through every node: each element has a `"color"` field with values like `"blue"` or `"purple"`.
+
 Then came the part I actually liked. You move the playhead to some moment, click a node and say what happens to it from there on: Broken, Glow or Dimmed. I put the playhead at zero and marked CLUSTER as broken. That's `payments-svc` crash-looping before any agent has even looked.
 
 Then I wanted it to heal at the end, just after the Reviewer's `rollback payments-svc` dot reaches the cluster, at about 18.6 seconds. My first try looked silly: states stack, so the cluster glowed *and* kept its red cross. You have to switch Broken off at the same moment you turn Glow on. After that the node's timeline reads `0.0s ✕ broken` and `18.6s ok again · ✦ glow`, which is what I meant in the first place.
 
-![The final frame: the agents in pipeline order, and the cluster glowing with no broken marker after the rollback](/images/systemap-swarm/swarm-healed.png)
+![The final frame: the colored agents in pipeline order, and the orange cluster glowing with no broken marker after the rollback](/images/systemap-swarm/swarm-healed.png)
 
 The GIF at the top of the post is the result, about 21 seconds. Watching it, I noticed something the static diagram never showed me: you see the read-only agents go to the cluster and come back with nothing changed. Then the Reviewer goes to the policy, then to a person, and only after that does anything touch production. In the README, "HITL" is four letters under an arrow. In the animation you actually sit there and wait for the human, and that's the closest I've come to showing what the design is about.
 
@@ -106,7 +108,7 @@ Save PNG gave me a 2161×986 image without a watermark. Video is another story: 
 
 The paid plan, called Creator, starts at $9 a month according to the site. It adds 1080p without the watermark, videos up to 3 minutes, templates, and PowerPoint export. The PowerPoint part is what tempts me: per the site, every page becomes a slide, animated pages are embedded as video, and links between pages become clickable. I haven't tried it, so take that from their docs, not from me.
 
-One small thing I liked more than I expected is "Backup file". It downloads the whole diagram as about 10 KB of JSON. The MCP link dies after a week and the free drawing lives in one browser, so I'd rather commit that file next to the code. That's where my diagrams should be anyway, and where they almost never are.
+The "Backup file" button I used for the colors is the small thing I liked more than I expected. It downloads the whole diagram as about 10 KB of JSON. The MCP link dies after a week and the free drawing lives in one browser, so I'd rather commit that file next to the code. That's where my diagrams should be anyway, and where they almost never are.
 
 ## What bugged me
 

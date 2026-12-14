@@ -3,7 +3,7 @@
   "meta": {
     "id": "chat_diagram",
     "title": "Incident response swarm: one alert, four agents",
-    "style": "plain",
+    "style": "classic",
     "arcHeads": "explicit",
     "format": "free",
     "canvas": [
@@ -20,6 +20,10 @@
     {
       "id": "p1",
       "accent": "text",
+      "canvas": [
+        3420,
+        2160
+      ],
       "layout": {
         "sepY": 1000,
         "statusY": 1040,
@@ -40,7 +44,7 @@
           ],
           "size": 62,
           "appear": 0,
-          "color": "text",
+          "color": "red",
           "active": true,
           "states": []
         },
@@ -54,7 +58,7 @@
           ],
           "size": 62,
           "appear": 0,
-          "color": "text",
+          "color": "blue",
           "active": true,
           "states": []
         },
@@ -68,7 +72,7 @@
           ],
           "size": 62,
           "appear": 0,
-          "color": "text",
+          "color": "blue",
           "active": true,
           "states": []
         },
@@ -82,7 +86,7 @@
           ],
           "size": 62,
           "appear": 0,
-          "color": "text",
+          "color": "cyan",
           "active": true,
           "states": []
         },
@@ -96,7 +100,7 @@
           ],
           "size": 62,
           "appear": 0,
-          "color": "text",
+          "color": "purple",
           "active": true,
           "states": []
         },
@@ -110,7 +114,7 @@
           ],
           "size": 62,
           "appear": 0,
-          "color": "text",
+          "color": "green",
           "active": true,
           "states": []
         },
@@ -124,7 +128,7 @@
           ],
           "size": 62,
           "appear": 0,
-          "color": "text",
+          "color": "orange",
           "active": true,
           "states": [
             {
@@ -133,8 +137,8 @@
             },
             {
               "from": 18.566666666666666,
-              "failed": false,
-              "glow": true
+              "glow": true,
+              "failed": false
             }
           ]
         },
@@ -148,7 +152,7 @@
           ],
           "size": 62,
           "appear": 0,
-          "color": "text",
+          "color": "purple",
           "active": true,
           "states": []
         }
@@ -286,6 +290,7 @@
           "start": 0.6,
           "dur": 0.7,
           "label": "checkout 502s",
+          "color": "red",
           "reverse": false,
           "blocked": false,
           "glow": 0
@@ -295,6 +300,7 @@
           "start": 2,
           "dur": 0.7,
           "label": "metrics, logs",
+          "color": "blue",
           "reverse": false,
           "blocked": false,
           "glow": 0,
@@ -310,6 +316,7 @@
           "start": 4.2,
           "dur": 0.7,
           "label": "triage_report",
+          "color": "blue",
           "reverse": false,
           "blocked": false,
           "glow": 0
@@ -319,6 +326,7 @@
           "start": 5.6,
           "dur": 0.7,
           "label": "deploy history",
+          "color": "blue",
           "reverse": false,
           "blocked": false,
           "glow": 0,
@@ -334,6 +342,7 @@
           "start": 7.8,
           "dur": 0.7,
           "label": "diagnostics_report",
+          "color": "blue",
           "reverse": false,
           "blocked": false,
           "glow": 0
@@ -343,6 +352,7 @@
           "start": 9.2,
           "dur": 0.7,
           "label": "check_policy",
+          "color": "cyan",
           "reverse": false,
           "blocked": false,
           "glow": 0,
@@ -358,6 +368,7 @@
           "start": 11.4,
           "dur": 0.7,
           "label": "plan: rollback payments",
+          "color": "cyan",
           "reverse": false,
           "blocked": false,
           "glow": 0
@@ -367,6 +378,7 @@
           "start": 12.8,
           "dur": 0.7,
           "label": "re-check policy",
+          "color": "purple",
           "reverse": false,
           "blocked": false,
           "glow": 0,
@@ -382,6 +394,7 @@
           "start": 15,
           "dur": 0.7,
           "label": "page + confirm?",
+          "color": "purple",
           "reverse": false,
           "blocked": false,
           "glow": 0,
@@ -397,6 +410,7 @@
           "start": 17.2,
           "dur": 0.7,
           "label": "rollback payments-svc",
+          "color": "purple",
           "reverse": false,
           "blocked": false,
           "glow": 0
@@ -430,7 +444,7 @@
             330
           ],
           "label": "ADK SequentialAgent",
-          "color": "text",
+          "color": "blue",
           "locked": true,
           "members": [
             "agent",
@@ -450,7 +464,7 @@
             330
           ],
           "label": "Deterministic Go",
-          "color": "text",
+          "color": "green",
           "line": "dashed",
           "locked": true,
           "members": [
@@ -458,10 +472,6 @@
             "container"
           ]
         }
-      ],
-      "canvas": [
-        3420,
-        2160
       ]
     }
   ]
