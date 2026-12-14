@@ -1,7 +1,7 @@
 ---
 title: "Trying Systemap: I Animated My Agent Pipeline Diagram"
-date: 2026-12-10T10:00:00+01:00
-draft: true
+date: 2026-12-14T10:00:00+01:00
+draft: false
 featured: false
 tags: ["ai-agents", "system-design", "mcp", "diagrams", "golang", "adk"]
 summary: "I came across Systemap, a tool for diagrams that play like a short video, and tried it on the four-agent incident-response pipeline from an earlier experiment. Some of it worked better than I expected, and some of it needed a lot of dragging."
@@ -43,11 +43,9 @@ In the demo scenario, `payments-svc` keeps getting OOM-killed after the `1.14.0`
 
 Systemap has an MCP server at `https://systemap.app/api/mcp`, with no sign-in. You add it to Claude or ChatGPT as a custom connector (Systemap has a [setup guide](https://systemap.app/guides/claude-chatgpt) for both) and then just ask for a diagram in chat.
 
-<!-- TODO(author): add a screenshot of the Claude chat with the connector card
-     (img/claude-connector-card.png), and adjust the next paragraph if Claude picked
-     different nodes than the call below. -->
+![Claude's settings page for the Systemap custom connector: connected to https://systemap.app/api/mcp, with three tools: draw_animated_diagram, draw_database_schema and draw_flowchart](/images/systemap-swarm/claude-connector-card.png)
 
-Before going through the chat, I called the server directly to see what it actually accepts. There are three tools: an ER schema, a flowchart, and `draw_animated_diagram`, the one I wanted. The schema is strict. You get 2 to 8 nodes and at most 12 flows, each node picks one of about 80 icons (there's even an `agent` icon), and you can draw up to three frames around groups of nodes. A flow can be marked as `"response": true`, which means the dot goes there and comes back on the same line, so a request and its reply are one flow.
+Instead of asking in chat right away, I called the server directly to see exactly what it accepts. There are three tools: an ER schema, a flowchart, and `draw_animated_diagram`, the one I wanted. The schema is strict. You get 2 to 8 nodes and at most 12 flows, each node picks one of about 80 icons (there's even an `agent` icon), and you can draw up to three frames around groups of nodes. A flow can be marked as `"response": true`, which means the dot goes there and comes back on the same line, so a request and its reply are one flow.
 
 Eight nodes turned out to be exactly enough: the alert, four agents, the policy, the cluster and on-call. Here's roughly what I sent, with the boring parts cut:
 

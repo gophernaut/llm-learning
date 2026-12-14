@@ -8,7 +8,7 @@ with a canonical link back.
 
 | Path | What |
 |---|---|
-| `post-hugo.md` | Blog post (about 1,930 words), Hugo front matter, `draft: true`, dated 2026-12-10 |
+| `post-hugo.md` | Blog post (about 1,930 words), Hugo front matter, `draft: false`, dated 2026-12-14; copied to the blog as posts/2026/12/animated-agent-pipeline-systemap.md |
 | `post-medium.md` | Medium version (about 860 words), image paths relative to `img/` |
 | `img/` | Images for both posts (see the mapping below) |
 | `swarm-diagram.systemap.json` | Systemap "Backup file" of the final diagram. Open it in the editor with "⬆ Import file" |
@@ -38,7 +38,7 @@ API key), and the Claude.ai connector UI. Claims about these in the posts are at
 
 ## Before publishing: TODO
 
-- [ ] Add the connector in Claude, following https://systemap.app/guides/claude-chatgpt
+- [x] Add the connector in Claude (done 2026-12-14; screenshot is the connector settings page), following https://systemap.app/guides/claude-chatgpt
       (it says: Customize → Connectors → + → Add custom connector, URL
       `https://systemap.app/api/mcp`, OAuth fields empty; not checked by me in Claude's UI).
       If the real path differs, you can mention it in the post. Ask for the pipeline and screenshot the
