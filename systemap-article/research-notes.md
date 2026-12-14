@@ -31,7 +31,9 @@ architecture-diagram-to-video-powerpoint, claude-chatgpt). This is all the site'
 - An over-limit request is rejected, and the assistant is asked for a smaller diagram (no silent truncation).
 - Returns an image with Play plus a private link valid for 7 days. "Open in the editor" makes an editable copy.
 - Keeps only the diagram's kind, title, content and timestamps, for 7 days.
-- Claude: Customize → Connectors → Add custom connector. ChatGPT: needs Developer mode.
+- Setup per https://systemap.app/guides/claude-chatgpt (rechecked 2026-12-14, not verified in Claude):
+  Claude: Customize → Connectors (older layout: Settings → Connectors) → + → Add custom connector,
+  OAuth fields under Advanced settings empty. ChatGPT: Developer mode, Add custom MCP server, No authentication.
 
 ## Pricing
 - Free: full editor, PNG, 720p video with a watermark. Saving and video need a free account.

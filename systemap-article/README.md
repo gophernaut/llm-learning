@@ -38,8 +38,10 @@ API key), and the Claude.ai connector UI. Claims about these in the posts are at
 
 ## Before publishing: TODO
 
-- [ ] Add the connector in Claude (Customize → Connectors → Add custom connector,
-      `https://systemap.app/api/mcp`, OAuth fields empty), ask for the pipeline, and screenshot the
+- [ ] Add the connector in Claude, following https://systemap.app/guides/claude-chatgpt
+      (it says: Customize → Connectors → + → Add custom connector, URL
+      `https://systemap.app/api/mcp`, OAuth fields empty; not checked by me in Claude's UI).
+      If the real path differs, you can mention it in the post. Ask for the pipeline and screenshot the
       card → `img/claude-connector-card.png`. Resolve the `TODO(author)` comment in `post-hugo.md`.
       The MCP draft in the post came from calling the server directly with the arguments in
       `research/mcp/swarm-args.json`, so Claude may choose differently.

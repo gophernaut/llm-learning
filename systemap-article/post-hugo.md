@@ -41,7 +41,7 @@ In the demo scenario, `payments-svc` keeps getting OOM-killed after the `1.14.0`
 
 ## First attempt: let the MCP server draw it
 
-Systemap has an MCP server at `https://systemap.app/api/mcp`, with no sign-in. In Claude you add it under Customize → Connectors → Add custom connector and leave the OAuth fields empty. ChatGPT wants Developer mode turned on. Then you just ask for a diagram in chat.
+Systemap has an MCP server at `https://systemap.app/api/mcp`, with no sign-in. You add it to Claude or ChatGPT as a custom connector (Systemap has a [setup guide](https://systemap.app/guides/claude-chatgpt) for both) and then just ask for a diagram in chat.
 
 <!-- TODO(author): add a screenshot of the Claude chat with the connector card
      (img/claude-connector-card.png), and adjust the next paragraph if Claude picked
