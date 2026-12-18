@@ -1,0 +1,7 @@
+title: "Replacing the Controller: Designing Agent-Driven Backends with LMMs and Deterministic Guardrails"
+date: 2026-11-08T10:00:00+01:00
+draft: false
+featured: true
+tags: ["ai-agents", "llm", "python", "system-design", "idempotency", "pydantic"]
+summary: "Let a multimodal model read the receipt, and let deterministic code decide what happens to it. The design, the guardrails that make it safe, and the one prompt-injection path I missed in my first draft."
+description: "An LLM-driven backend where the model only parses: a typed schema bus, evidence by reference, a loop that always ends, replayable decisions, and a database that has the last word on duplicates."
