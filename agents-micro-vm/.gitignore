@@ -2,3 +2,6 @@ bin/
 images/
 snapshots/
 article/
+
+# Third-party harness from PC Place (not ours)
+pc.place.benchmarks/
