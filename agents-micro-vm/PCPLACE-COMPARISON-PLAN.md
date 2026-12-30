@@ -16,6 +16,16 @@ PC Place's harness and the Texas CSV are in `pc.place.benchmarks/` (gitignored).
    - idle, at both sizes
    - 4 GiB of file contents and 4 GiB of random bytes in the 8 GiB guest
    - about 256 MiB held in the 512 MiB guest, since 4 GiB doesn't fit
+
+   Tips from Kay (PC Place), December 30, 2026:
+   - The size can be a fraction: `memhold 0.25` fills 256 MiB.
+   - Take the snapshot only once `memhold.ready` exists. By then every page has been written and read once. After the restore, `SIGUSR1` starts the two reads, and the times land in `memhold.pass`.
+   - Their file lists: every non-empty file under `/usr`, `/opt`, `/var/lib` and `/snap` for "ordinary files"; the single line `/dev/urandom` for random bytes. Our rootfs is smaller, so memhold loops over the files several times to fill 4 GiB.
+   - Our first pass also includes reading pages from the snapshot file, so record whether that file was in the host's page cache (step 10 covers both).
+
+   What to expect on our side:
+   - Firecracker writes memory uncompressed, so random bytes vs file contents should make little difference to restore time. That's a check against their gzip-bound numbers.
+   - Our first pass mixes two costs: page faults that read from the snapshot file, and KVM mapping each 4 KiB page into the guest's page tables (EPT). Kay is reading KVM's exit counters before and after their first pass to test the EPT guess; if it holds, part of our first-pass time isn't lazy loading.
 5. **Test it in Lima** with a few iterations, only to check that it works. Lima runs under nested virtualization, so its timings aren't worth comparing.
 
 ## PC Place side (together)
