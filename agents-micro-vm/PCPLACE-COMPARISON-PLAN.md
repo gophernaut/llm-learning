@@ -50,6 +50,7 @@ PC Place's harness and CSVs are in `pc.place.benchmarks/` (gitignored): the Texa
 
 10. **Run the bench** at 512 MiB and 8 GiB, for each memory case, both with the snapshot in the page cache and after `-drop-caches`. About 20 iterations each is enough.
 10a. **Optional: emulated multi-socket host.** I've emulated a multi-socket server with QEMU before (several NUMA nodes on one physical socket). Running the 8 GiB case there, with NUMA balancing on and then off (`sysctl kernel.numa_balancing=0`), would show whether the moves Kay saw appear with Firecracker too. Caveats: it's nested virtualization, and with no real remote memory the moves cost the copy but buy nothing, so it shows whether moves happen, not what they cost on real hardware.
+10b. **Real two-socket run on AWS.** Rent a bare-metal dual-socket instance (`m5.metal` or `c5.metal`, two Xeon sockets) for an afternoon; on-demand that's a few dollars an hour, less as spot. Check `numactl -H` shows two nodes, set up the host with `scripts/setup-host.sh`, and run the 8 GiB cases with NUMA balancing on and then off (`sysctl kernel.numa_balancing=0`), and once more with the Firecracker process bound to one node (`numactl --cpunodebind=0 --membind=0`). Record `numa_pages_migrated` and KVM's counters around each pass. This is the run that can test Kay's NUMA finding on real hardware, including the fix (pinning or balancing off) that PC Place hasn't tried yet. Stop the instance as soon as the runs finish.
 
 ## Analysis (Claude)
 
