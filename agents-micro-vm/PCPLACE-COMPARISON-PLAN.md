@@ -50,7 +50,22 @@ PC Place's harness and CSVs are in `pc.place.benchmarks/` (gitignored): the Texa
 
 10. **Run the bench** at 512 MiB and 8 GiB, for each memory case, both with the snapshot in the page cache and after `-drop-caches`. About 20 iterations each is enough.
 10a. **Optional: emulated multi-socket host.** I've emulated a multi-socket server with QEMU before (several NUMA nodes on one physical socket). Running the 8 GiB case there, with NUMA balancing on and then off (`sysctl kernel.numa_balancing=0`), would show whether the moves Kay saw appear with Firecracker too. Caveats: it's nested virtualization, and with no real remote memory the moves cost the copy but buy nothing, so it shows whether moves happen, not what they cost on real hardware.
-10b. **Real two-socket run on AWS.** Rent a bare-metal dual-socket instance (`m5.metal` or `c5.metal`, two Xeon sockets) for an afternoon; on-demand that's a few dollars an hour, less as spot. Check `numactl -H` shows two nodes, set up the host with `scripts/setup-host.sh`, and run the 8 GiB cases with NUMA balancing on and then off (`sysctl kernel.numa_balancing=0`), and once more with the Firecracker process bound to one node (`numactl --cpunodebind=0 --membind=0`). Record `numa_pages_migrated` and KVM's counters around each pass. This is the run that can test Kay's NUMA finding on real hardware, including the fix (pinning or balancing off) that PC Place hasn't tried yet. Stop the instance as soon as the runs finish.
+10b. **Real two-socket run on AWS.** Rent a bare-metal dual-socket instance (`m5.metal` or `c5.metal`) for an afternoon; on-demand that's a few dollars an hour, less as spot. Some metal sizes have only one socket, so first check that `numactl --hardware` shows two nodes. Set up the host with `scripts/setup-host.sh`. Record `numa_pages_migrated` (summed over the Firecracker threads) and KVM's counters around each pass. Stop the instance as soon as the runs finish.
+
+    Why one plain run isn't enough (from Kay, December 31, 2026, read in the kernel source, not tested; matches what I know of the code):
+    - NUMA balancing only marks pages that are already mapped and moves them on a later touch. PC Place's QEMU maps all memory during its eager restore; Firecracker maps pages lazily during the first pass, so there's nothing to mark yet.
+    - It starts late: about 1 s after the process starts, then up to 256 MB per round, roughly one round a second, driven by the process's CPU time. A 25 ms restore and a quick pass can finish before it begins.
+    - It skips dirty file pages (run `sync` after writing the snapshot) and pages mapped by several processes (run one VM at a time).
+    - `numactl --membind` on Firecracker stops the marking: memory with a bind policy isn't balanced. `kernel.numa_balancing` is machine-wide; there's no per-process switch.
+
+    **Run 1, natural restore.** The 8 GiB cases with balancing on (`sysctl kernel.numa_balancing=1`), off (`=0`), and with Firecracker under `numactl --cpunodebind=0 --membind=0`. Expect few or no moves in all three: lazy loading places each new page on the node of the vCPU that first touches it. If that holds, PC Place's 0.5 s of moves comes from their eager restore (one restore thread fills memory, vCPUs on another node use it), which is a finding worth writing up.
+
+    **Run 2, forced moves (Kay's procedure).**
+    1. Drop the snapshot file from the page cache, then read it back with a process bound to node 0 (`numactl --cpunodebind=0 --membind=0 cat mem > /dev/null`), so its pages sit on node 0.
+    2. Restore with the VM's threads on node 0 and do one pass (`SIGUSR2`), which maps everything.
+    3. Move all Firecracker threads to node 1 with `taskset -a -p`, then do single passes for about 30 s, reading `numa_pages_migrated` around each.
+
+    With balancing on, expect some slow passes while pages move, then fast ones. With it off, every pass stays at remote-memory speed: keep that as its own number, since a slow pass can also be plain remote memory. Use `sync` after writing the snapshot and one VM at a time.
 
 ## Analysis (Claude)
 
